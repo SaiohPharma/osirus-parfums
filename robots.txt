@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://saiohpharma.github.io/osirus-parfums/sitemap.xml
