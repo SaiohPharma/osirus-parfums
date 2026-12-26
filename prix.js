@@ -24,7 +24,7 @@ const PRIX={
 ["The Fragrance Shop",42.99,0,"https://www.thefragranceshop.ca/lattafa-eternal-oud-edp-for-him-her-100ml","2026/12/26"],
 ["FragranceBuy",37.4,0,"https://fragrancebuy.ca/products/lattafaeternaloud-man","2026/12/26"]],
 "myslf":[
-["The Fragrance Shop",169.99,0,"https://www.thefragranceshop.ca/Yves-Saint-Laurent-MYSLF-EDP-Refillable-For-Him-100-ml-3.3-Fl.-oz.","2026/12/26"],
+["The Fragrance Shop",169.99,1,"https://www.thefragranceshop.ca/Yves-Saint-Laurent-MYSLF-EDP-Refillable-For-Him-100-ml-3.3-Fl.-oz.","2026/12/26"],
 ["YSL Beauté",200,1,"https://www.yslbeauty.ca/en_CA/perfumes/perfumes-for-him/myslf/myslf-eau-de-parfum/WW-51115YSL.html","2026/12/26"],
 ["FragranceBuy",159,0,"https://fragrancebuy.ca/products/yvessaintlaurentmyslf-man","2026/12/15"]],
 "island":[
@@ -36,13 +36,13 @@ const PRIX={
 ["Parfum en ligne",123.95,0,"https://parfumenligne.ca/products/armani-code-le-parfum","2026/12/26"],
 ["FragranceBuy",125,1,"https://fragrancebuy.ca/products/giorgioarmanicodeleparfum-man","2026/12/22"],
 ["Armani Beauty",195,1,"https://www.armani-beauty.ca/en_CA/fragrances/men-s-fragrances/armani-code-parfum/3614273604895.html","2026/12/26"],
-["The Fragrance Shop",98.99,0,"https://www.thefragranceshop.ca/giorgio-armani-armani-code-parfum-refillable-spray-for-him-75ml","2026/12/26"]],
+["The Fragrance Shop",134.99,0,"https://www.thefragranceshop.ca/giorgio-armani-armani-code-parfum-refillable-spray-for-him-75ml","2026/12/26"]],
 "dreams":[
 ["FragranceBuy",46.95,1,"https://fragrancebuy.ca/products/khadlajislanddreams-man","2026/12/26"],
 ["Prestige Fragrances",55.99,1,"https://prestigefragrances.ca/products/khadlaj-island-dreams-edp-100ml","2026/12/26"],
 ["Perfume Online",46.75,0,"https://perfumeonline.ca/products/khadlaj-island-dreams","2026/12/26"]],
 "lanuit":[
-["The Fragrance Shop",114.99,0,"https://www.thefragranceshop.ca/Yves-Saint-Laurent-YSL-La-Nuit-De-L-Homme-EDP-For-Men-EDP-100-ml-3.3-Fl.-oz.","2026/12/26"],
+["The Fragrance Shop",149.99,1,"https://www.thefragranceshop.ca/Yves-Saint-Laurent-YSL-La-Nuit-De-L-Homme-EDP-For-Men-EDP-100-ml-3.3-Fl.-oz.","2026/12/26"],
 ["YSL Beauté",195,1,"https://www.yslbeauty.ca/en_CA/perfumes/perfumes-for-him/la-nuit-de-l-homme/la-nuit-de-l-homme-eau-de-parfum/WW-50356YSL.html","2026/12/26"],
 ["Fragrance Canada",149.95,0,"https://fragrancecanada.ca/products/yves-saint-laurent-ysl-la-nuit-de-lhomme-eau-de-parfum-edition-100ml-edp-spray-m","2026/12/26"]]
 };

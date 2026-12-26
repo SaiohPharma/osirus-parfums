@@ -46,11 +46,9 @@ def page(url):
     html = lire(url)
     txt = re.sub(r"\s+", " ", html)
     if "thefragranceshop.ca" in url:
-        m = re.search(r'price-new[^>]*>\s*CAD \$([\d,]+\.\d\d)', txt) or re.search(r'itemprop="price" content="([\d.]+)"', txt)
-        if not m:
-            raise ValueError("prix introuvable")
-        dispo = not re.search(r'(id="button-cart"[^>]*disabled|class="[^"]*out-of-stock[^"]*"|>\s*Sold Out\s*<)', txt, re.I)
-        return float(m.group(1).replace(",", "")), int(dispo)
+        for m in list(re.finditer(r'CAD \$[\d,.]+|[Ss]old [Oo]ut|button-cart|[Nn]otify [Mm]e|<h1', txt))[:14]:
+            print("   DEBUG", url[-30:], m.start(), txt[max(0, m.start() - 170):m.end() + 60])
+        raise ValueError("debug")
     offres = []
     for bloc in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
         try:
