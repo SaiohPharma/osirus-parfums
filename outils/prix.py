@@ -46,12 +46,11 @@ def page(url):
     html = lire(url)
     txt = re.sub(r"\s+", " ", html)
     if "thefragranceshop.ca" in url:
-        fiche = txt[txt.index('itemtype="http://schema.org/Product"'):]
-        fiche = fiche[:fiche.find("Write a review")] if "Write a review" in fiche else fiche[:9000]
-        m = re.search(r'itemprop="price" content="([\d.]+)"', fiche)
-        if not m or 'itemprop="priceCurrency" content="CAD"' not in fiche:
+        i = txt.index('itemtype="http://schema.org/Product"')
+        m = re.compile(r'itemprop="priceCurrency" content="CAD" /><meta itemprop="price" content="([\d.]+)" />(.{0,120})').search(txt, i, i + 12000)
+        if not m:
             raise ValueError("prix introuvable")
-        return float(m.group(1)), int(bool(re.search(r'itemprop="availability" href="[^"]*InStock"', fiche)))
+        return float(m.group(1)), int("InStock" in m.group(2))
     offres = []
     for bloc in re.findall(r'<script[^>]*application/ld\+json[^>]*>(.*?)</script>', html, re.S):
         try:
