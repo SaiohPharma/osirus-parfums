@@ -29,7 +29,7 @@ jobs:
             git commit -qm "Prix verifies le $(TZ=America/Toronto date +%Y/%m/%d)" prix.js
             git push || true
           fi
-      - run: mkdir _site && cp -r index.html parfums.js prix.js robots.txt sitemap.xml partage.jpg lib p _site/ && cp google*.html _site/ 2>/dev/null || true
+      - run: mkdir _site && cp -r index.html parfums.js prix.js robots.txt sitemap.xml partage.jpg lib p parfums collection _site/ && cp google*.html _site/ 2>/dev/null || true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: {path: _site}

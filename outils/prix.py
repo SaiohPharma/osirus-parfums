@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 F = Path(__file__).parent.parent / "prix.js"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; OsirusParfums/1.0; +https://saiohpharma.github.io/osirus-parfums/)",
       "Accept-Language": "fr-CA,fr;q=0.9,en;q=0.8", "Cookie": "localization=CA; cart_currency=CAD"}
-FORMAT = {"code": 75}
+FORMAT = {"code": 75, "cool": 125, "club": 105, "aventus": 10, "grandsoir": 10}
 JOUR = datetime.datetime.now(ZoneInfo("America/Toronto")).strftime("%Y/%m/%d")
 
 
