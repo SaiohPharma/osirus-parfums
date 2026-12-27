@@ -285,10 +285,10 @@ let V4=null;if(g2){const sh=(k,s)=>{const o=g2.createShader(k);g2.shaderSource(o
  g2.attachShader(P,sh(g2.FRAGMENT_SHADER,`precision highp float;varying vec2 p;uniform float t;uniform vec3 c;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s;}
-void main(){const float TB=.40,K=4.4,RM=1080.;float g=max(0.,t-TB),E=1.-exp(-K*t),B=1.-exp(-K*g*.92);
+float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<3;i++){s+=a*n(p);p=mat2(1.6,1.2,-1.2,1.6)*p+3.7;a*=.5;}return s*1.09;}
+void main(){const float TB=.40,K=4.4,RM=1080.;float g=max(0.,t-TB),E=1.-exp(-K*t),B=1.-exp(-K*g*.92),Rf0=1080.*E;
  vec2 q=p-vec2(46.*g,-38.*g*g/(1.+.35*g));float age=smoothstep(0.,1.7,t);
- vec2 w=q/(260.+520.*E);vec2 cu=vec2(fb(w*1.7+vec2(0.,t*.16)),fb(w*1.7+vec2(5.2,-t*.13)))-.47;q+=cu*(20.+330.*age*E);
+ float r0=length(q);if(r0>Rf0*1.1+60.+260.*age||q.x<-90.-260.*age)discard;vec2 w=q/(260.+520.*E);vec2 cu=vec2(fb(w*1.7+vec2(0.,t*.16)),fb(w*1.7+vec2(5.2,-t*.13)))-.47;q+=cu*(20.+330.*age*E);
  float r=length(q),th=atan(q.y,q.x)-.15;float sg=.40+.13*age;
  float ang=exp(-th*th/(2.*sg*sg))*smoothstep(1.62,.95,abs(th));
  float Rf=RM*E,Rb=RM*B*.82;
@@ -300,7 +300,7 @@ void main(){const float TB=.40,K=4.4,RM=1080.;float g=max(0.,t-TB),E=1.-exp(-K*t
  D*=smoothstep(1700.,1250.,p.x)*smoothstep(1000.,760.,abs(p.y));
  float a=1.-exp(-D*mix(1.38,.9,age));a+=(h(gl_FragCoord.xy+t)-.5)/200.*step(.004,a);a=clamp(a,0.,1.);gl_FragColor=vec4(c*a*.88,a*.5);}`));
  g2.linkProgram(P);if(!g2.getProgramParameter(P,g2.LINK_STATUS))console.error(g2.getProgramInfoLog(P));V4={P};for(const k of['o','t','c'])V4[k]=g2.getUniformLocation(P,k)}
-const loadFX=async b=>{if(!b.p.jet||b.fx||b.fxw)return;b.fxw=true;try{const[n,c]=await Promise.all(['nu','cap'].map(async k=>createImageBitmap(await get(b.dir+k+'.webp'),opt)));b.fx={nu:tex(n),cap:tex(c)}}catch(e){}b.fxw=false;show()};
+const loadFX=async b=>{if(!b.p.jet||b.fx||b.fxw)return;b.fxw=true;try{const[n,c]=await Promise.all(['nu','cap'].map(async k=>createImageBitmap(await get(b.dir+k+'.webp'),opt)));b.fx={nu:tex(n),cap:tex(c)};F.t=.01;jet(b,-9000,0,1);F.t=-1}catch(e){}b.fxw=false;show()};
 const show=()=>{const b=bots[cur];$('#vap').hidden=!(b.p.jet&&b.fx)};
 const F={on:0,lift:0,side:0,rot:0,al:1,t:-1,g:1};
 const jet=(b,x,base,h)=>{const u=h/1328,W=innerWidth,H=innerHeight,j=b.p.jet,dp=$('#cv').height/H,X=x+(j[0]-b.p.W/2)*u,Y=base-h*.9443+j[1]*u,c=b.p.tint;g2.useProgram(V4.P);g2.uniform4f(V4.o,X/W*2-1,1-Y/H*2,u/W*2,u/H*2);g2.uniform1f(V4.t,F.t);g2.uniform3f(V4.c,mix(1,c[0],.14),mix(1,c[1],.14),mix(1,c[2],.14));g2.drawArrays(g2.TRIANGLE_STRIP,0,4);g2.useProgram(V3.P);g2.bindBuffer(g2.ARRAY_BUFFER,V3.B);
