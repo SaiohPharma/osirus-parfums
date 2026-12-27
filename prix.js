@@ -63,7 +63,7 @@ const PRIX={
 "gio":[
 ["Perfume Online",138.95,0,"https://perfumeonline.ca/products/armani-acqua-di-gio-profondo","2026/12/27"]],
 "cool":[
-["Walmart",53,1,"https://www.walmart.ca/en/ip/Davidoff-Cool-Water-Intense-EDP-for-Him-125ml/1XMVMVVQOSUG","2026/12/26"],
+["Walmart",53.0,0,"https://www.walmart.ca/en/ip/Davidoff-Cool-Water-Intense-EDP-for-Him-125ml/1XMVMVVQOSUG","2026/12/27"],
 ["The Fragrance Shop",56.99,1,"https://www.thefragranceshop.ca/Davidoff-Cool-Water-Intense-EDP-For-Him-125-ml-4.2-Fl.-oz.","2026/12/27"]],
 "club":[
 ["Perfume Online",47.95,0,"https://perfumeonline.ca/products/armaf-club-nuit-intense","2026/12/27"],
