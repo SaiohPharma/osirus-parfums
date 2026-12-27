@@ -215,7 +215,7 @@ const S={dk:0,c:0,open:0,pulse:0,press:0,cam:0,mx:0,my:0,tx:0,ty:0,x:0,y:0,h:0,r
 let cur=0,open=false,busy=false,ready=false,lenis=null,phase=0,dragging=false;
 
 /* ---------- Flacons: 240 angles filmes, mouvement calcule entre deux angles ---------- */
-const g2=$('#cv').getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});let V2=null;
+const g2=$('#cv').getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});const c2=g2?null:$('#cv').getContext('2d');let V2=null;if(!g2)$('#intro .dim').textContent='Défile pour lire sa fiche.';
 const opt={premultiplyAlpha:'premultiply',colorSpaceConversion:'none'};
 const tex=(im,t=g2.createTexture())=>{g2.activeTexture(g2.TEXTURE3);g2.bindTexture(g2.TEXTURE_2D,t);g2.texImage2D(g2.TEXTURE_2D,0,g2.RGBA,g2.RGBA,g2.UNSIGNED_BYTE,im);for(const[k,v]of[[g2.TEXTURE_WRAP_S,g2.CLAMP_TO_EDGE],[g2.TEXTURE_WRAP_T,g2.CLAMP_TO_EDGE],[g2.TEXTURE_MIN_FILTER,g2.LINEAR],[g2.TEXTURE_MAG_FILTER,g2.LINEAR]])g2.texParameteri(g2.TEXTURE_2D,k,v);im.close&&im.close();return t};
 const get=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.blob()},tick=()=>new Promise(requestAnimationFrame);
@@ -224,10 +224,10 @@ const bots=PARFUMS.map((p,i)=>({p,i,dir:'p/'+p.id+'/',hd:new Map(),sd:[],flow:nu
 const sheet=async(b,n)=>{let s=b.blobs.get(n);if(!s){s=await get(b.dir+String(n).padStart(2,'0')+'.webp');b.blobs.set(n,s)}return createImageBitmap(s,opt)};
 const cut=(b,sh,i)=>createImageBitmap(sh,(i%4)*b.p.W,(i>>2)*1328,b.p.W,1328,opt);
 /* une image nette de face pour chaque flacon, gardee en memoire */
-const loadFront=async b=>{if(b.fr)return;b.fr=tex(await createImageBitmap(await get(b.dir+'f.webp'),opt))};
+const loadFront=async b=>{if(b.fr)return;if(!g2){b.fr=await createImageBitmap(await get(b.dir+'f.webp'));return}b.fr=tex(await createImageBitmap(await get(b.dir+'f.webp'),opt))};
 const wantHD=async(b,k)=>{k=mod(k,M);if(b.hd.has(k)){const t=b.hd.get(k);b.hd.delete(k);b.hd.set(k,t);return}const n=k>>3;if(b.wait.has(n)||b.wait.size>1||!b.on)return;b.wait.add(n);
  try{const sh=await sheet(b,n);for(let i=0;i<8;i++){const q=n*8+i;if(b.hd.has(q)||!b.on)continue;const im=await cut(b,sh,i);await tick();if(!b.on){im.close();break}let t;if(b.hd.size>=Math.max(14,Math.round(MAXHD*540/b.p.W))){const o=b.hd.keys().next().value;t=b.hd.get(o);b.hd.delete(o)}b.hd.set(q,tex(im,t))}sh.close()}catch(e){}b.wait.delete(n)};
-const wake=async b=>{if(b.on)return;b.on=true;try{if(!b.flow){const i=await createImageBitmap(await get(b.dir+'flow.png'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!b.on)return;b.flow=tex(i)}
+const wake=async b=>{if(b.on||!g2)return;b.on=true;try{if(!b.flow){const i=await createImageBitmap(await get(b.dir+'flow.png'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!b.on)return;b.flow=tex(i)}
   const f=b.p.front>>3;for(const n of[f,f+1,f-1,f+2,f-2]){await new Promise(r=>setTimeout(r,20));while(b.wait.size>1&&b.on)await tick();if(!b.on)return;await wantHD(b,mod(n,30)*8+3)}
   b.near=true;for(let n=0;n<6;n++){if(!b.on)return;const s=await createImageBitmap(await get(b.dir+'s'+n+'.webp'),opt);for(let i=0;i<20;i++){if(!b.on)break;b.sd[n*20+i]=tex(await createImageBitmap(s,(i%10)*b.p.sw,i<10?0:600,b.p.sw,600,opt));if(i%4===3)await tick()}s.close()}b.sdok=b.on&&b.sd.filter(Boolean).length===120;if(b.on&&!open&&!busy)await loadFX(b)}catch(e){}};
 const sleep=b=>{if(!b.on)return;b.on=b.near=b.sdok=false;b.live=0;for(const t of b.hd.values())g2.deleteTexture(t);for(const t of b.sd)t&&g2.deleteTexture(t);b.flow&&g2.deleteTexture(b.flow);b.hd.clear();b.sd=[];b.flow=null;b.shown=b.drag=b.vel=0;if(small())b.blobs.clear()};
@@ -266,7 +266,7 @@ void main(){vec2 p=vec2(v.x,v.y*1.255);float y=p.y*900.;if(hs.y>0.&&p.y*1328.<hs
  g2.enable(g2.BLEND);g2.blendFunc(g2.ONE,g2.ONE_MINUS_SRC_ALPHA);V2={};for(const k of['rc','A','B','F','ta','tb','dm','t','mu','lx','on','dim','rf','tint','rt','al','lq','lw','m1','m2','sl','lv','W','hs'])V2[k]=g2.getUniformLocation(P,k);g2.uniform1i(V2.A,0);g2.uniform1i(V2.B,1);g2.uniform1i(V2.F,2);g2.uniform1i(V2.W,4)}
 const bind=(u,t)=>{g2.activeTexture(g2.TEXTURE0+u);g2.bindTexture(g2.TEXTURE_2D,t)};
 /* x centre, base y, h hauteur de cadre, en pixels CSS */
-const draw=(b,x,base,h,dim,lx,rf,im,al=1,rot=0,sh=0,hp=0)=>{if(!V2||!b.fr)return;const p=b.p,w=h*p.W/1328,W=innerWidth,H=innerHeight,top=base-h*.9443;if(x+w<0||x-w>W||dim<.01)return;
+const draw=(b,x,base,h,dim,lx,rf,im,al=1,rot=0,sh=0,hp=0)=>{if(c2&&b.fr&&dim>.01){const w=h*b.p.W/1328;c2.globalAlpha=Math.min(1,dim);c2.drawImage(b.fr,x-w/2,base-h*.9443,w,h);c2.save();c2.translate(0,2*base);c2.scale(1,-1);c2.globalAlpha=Math.min(1,dim)*.12;c2.beginPath();c2.rect(x-w/2,base-h*.25,w,h*.25);c2.clip();c2.drawImage(b.fr,x-w/2,base-h*.9443,w,h);c2.restore();return}if(!V2||!b.fr)return;const p=b.p,w=h*p.W/1328,W=innerWidth,H=innerHeight,top=base-h*.9443;if(x+w<0||x-w>W||dim<.01)return;
  let A=b.fr,Bx=b.fr,on=0,tt=0,ka=0,kb=0,mu=1;
  if(im){A=Bx=im}else if(b.on&&b.flow){const q=mod(p.th[p.front]+b.shown/N,1),T=p.th;let a=0,z=M;while(z-a>1){const m=(a+z)>>1;T[m]<=q?a=m:z=m}const k=a,j=(k+1)%M,dir=b.lag<0?-1:1;
   if(Math.abs(b.lag)<30&&!b.turn){wantHD(b,k);wantHD(b,j);for(let i=2;i<12;i+=3)wantHD(b,dir>0?j+i:k-i)}
@@ -421,7 +421,7 @@ const frame=now=>{const raw=now-prev,dt=Math.min(.05,raw/1000);prev=now;lenis&&l
  if(!lock&&q>.4&&ready&&!busy&&!document.hidden&&raw<200&&++cnt>30){slow=slow*.94+raw*.06;if(slow>18.6){if(q<1&&slow>was0*.97){q=1;lock=true}else q*=.75;was0=slow;slow=12;cnt=0;size()}}
  const W=innerWidth,H=innerHeight,m=small(),y=scrollY,o=S.open,k=1-Math.exp(-dt*7);S.mx+=(S.tx-S.mx)*k;S.my+=(S.ty-S.my)*k;
  const v=target(open?y:0),lim=m?W*1.5:1e9,vh=Math.min((m?.52:.66)*H,lim),vb=(m?.70:.735)*H;
- g2.viewport(0,0,$('#cv').width,$('#cv').height);g2.clearColor(0,0,0,0);g2.clear(g2.COLOR_BUFFER_BIT);
+ if(g2){g2.viewport(0,0,$('#cv').width,$('#cv').height);g2.clearColor(0,0,0,0);g2.clear(g2.COLOR_BUFFER_BIT)}else{const z=$('#cv').width/W;c2.setTransform(z,0,0,z,0,0);c2.clearRect(0,0,W,H)}
  const near=mod(Math.round(S.c),L),sp=m?W*.74:Math.min(W*.31,H*.62),ord=bots.map((b,i)=>{let d=i-mod(S.c,L);if(d>L/2)d-=L;if(d<-L/2)d+=L;return[b,d]}).filter(z=>Math.abs(z[1])<2.4).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
  for(const[b,d]of ord){const a=Math.abs(d),act=b.i===cur;
   if(act){if(!dragging){b.drag+=b.vel*dt;b.vel*=Math.exp(-dt*2.4)}
