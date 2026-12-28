@@ -14,10 +14,33 @@ FORMAT = {"code": 75, "cool": 125, "club": 105, "aventus": 10, "grandsoir": 10}
 JOUR = datetime.datetime.now(ZoneInfo("America/Toronto")).strftime("%Y/%m/%d")
 
 
+BOUTIQUES = {h for h in re.findall(r'"https://([^/"]+)/', F.read_text("utf-8"))}
+
+
+class Sur(urllib.request.HTTPRedirectHandler):
+    """Une boutique ne peut pas nous renvoyer vers un site inconnu."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        verifier(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def verifier(url):
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or (u.hostname or "").removeprefix("www.") not in {b.removeprefix("www.") for b in BOUTIQUES}:
+        raise ValueError("adresse refusee")
+
+
+OUVRE = urllib.request.build_opener(Sur)
+
+
 def lire(url):
+    verifier(url)
     u = urllib.parse.quote(url, safe=":/?&=()%,.-_")
-    with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=25) as r:
-        return r.read().decode("utf-8", "replace")
+    with OUVRE.open(urllib.request.Request(u, headers=UA), timeout=25) as r:
+        b = r.read(8_000_001)
+    if len(b) > 8_000_000:
+        raise ValueError("page trop lourde")
+    return b.decode("utf-8", "replace")
 
 
 def devise(html):
