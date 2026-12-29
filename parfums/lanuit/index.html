@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-OguNhg37MhNVLgieL3BWQnh8VPjjYEr4hgOJDZN3Xfs=' 'sha256-SQ4X7oCuCYMqXhiA+hucY6ZzQqzT7dp0IOC7yypxLSQ=' 'sha256-lnlCfGjpt2jXZKBvaN4wOK8ssNHa68Crw0zSD/LPjyM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Lja4n8WbGMKHubGN6yBIclACDvNz4A3pEr59yBGXr+0=' 'sha256-OguNhg37MhNVLgieL3BWQnh8VPjjYEr4hgOJDZN3Xfs=' 'sha256-XHHgnN90D2ZAv3np0+e9U/PTsAeHTC//+w8AEGFQKC8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <base href="../../"><script>{const b=document.querySelector("base");b.href=new URL(b.getAttribute("href"),location.href).href}</script>
 <title>La Nuit de L&#x27;Homme de Yves Saint Laurent : notes, tenue et prix au Canada | Osirus Parfums</title>
@@ -28,7 +28,7 @@ a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:2px solid var(--gem);outline-offset:4px;border-radius:8px}
 .lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.anim) *,html:not(.anim) *::before,html:not(.anim) *::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .tap{position:fixed;z-index:9;width:20px;height:20px;margin:-10px;border-radius:50%;border:1.5px solid #fff;pointer-events:none}
 header{position:fixed;inset:0 0 auto;z-index:6;display:flex;align-items:center;gap:20px;padding:18px max(4vw,18px);pointer-events:none}
 header>*{pointer-events:auto}
-header .d{font-size:20px;margin-right:auto;white-space:nowrap}
+header .d{text-decoration:none;font-size:20px;margin-right:auto;white-space:nowrap}
 #menu{position:absolute;right:max(4vw,18px);white-space:nowrap}
 nav{display:flex;gap:2px}
 nav a{padding:10px 14px;text-decoration:none;font-size:15px;color:var(--dim);border-radius:99px;transition:color .25s,background .25s}
@@ -145,18 +145,19 @@ body.acc .vi,body.acc header,body.acc #word,body.acc #hit,body.acc #fg{opacity:0
 body.acc{overflow:hidden}
 @media(max-width:820px){#acc{align-items:start;padding-top:max(9vh,52px)}#acc>div{max-width:none}#acc h1{font-size:clamp(58px,19.5vw,96px)}#acc p{font-size:16.5px;line-height:1.5;margin-bottom:1.5em;max-width:none}#acc .btn{min-height:56px}}
 @media(max-width:820px) and (max-height:700px){#acc{padding-top:30px}#acc h1{font-size:15.5vw}}
+body.attente #acc>div{opacity:0}#avis{margin-top:26px}#avis[hidden],#anim[hidden]{display:none}#acc #avis p{font-size:15px;margin-bottom:12px}#acc #anim{min-height:44px;padding:0 20px;font-size:15px}
 #load{position:fixed;left:0;bottom:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--gem);z-index:9;transition:opacity .6s,transform .3s}
-.ready #load{opacity:0}
+.ready:not(.hl) #load{opacity:0}
 </style>
 <noscript><h1>La Nuit de L&#x27;Homme, Yves Saint Laurent</h1><p>Cardamome, cuir et vétiver. Une cardamome chaude, faite pour la nuit.</p><h2>Notes</h2><p>Quand tu le vaporises : Cardamome, Pamplemousse. Épicé et lumineux à la fois.</p><p>Après 30 minutes : Lavande, Sauge sclarée, Cuir. Plus sombre, aromatique et un peu cuiré.</p><p>Après quelques heures : Vétiver, Santal, Patchouli, Fève tonka. Un fond boisé, chaud et sensuel.</p><p>Le parfum des soirées froides. Tenue de 6 à 10 heures, sillage modéré. Prix moyen de 172 $ pour 100 ml.</p><p><a href="./">Toute la collection</a></p></noscript>
-<script>/(parfums\/[a-z]+|collection)\/?$/.test(location.pathname)||/^#[a-z]+$/.test(location.hash)||document.body.classList.add("acc")</script>
+<script>/(parfums\/[a-z]+|collection)\/?$/.test(location.pathname)||/^#[a-z]+$/.test(location.hash)||(document.body.classList.add("acc","attente"),window.PRE={},["f","nu","cap","fl","l"].forEach(n=>{const u="p/rayhaan/"+n+".webp";PRE[u]=fetch(u+"?v=20261230").then(r=>r.ok?r.blob():Promise.reject());PRE[u].catch(()=>{})}))</script>
 <canvas id="bg" aria-hidden="true"></canvas>
 <div id="word" aria-hidden="true"><b></b><b></b></div>
 <canvas id="cv" aria-hidden="true"></canvas>
 <canvas id="fg" aria-hidden="true"></canvas>
 <div id="hit" tabindex="0" role="button" aria-label="Flacon"></div>
 <header>
-  <span class="d">Osirus Parfums</span>
+  <a class="d" href="./">Osirus Parfums</a>
   <button class="btn ghost vi" id="menu">La collection</button>
   <nav class="in" aria-label="Sections"><a href="#profil">Odeur</a><a href="#moments">Moments</a><a href="#prix">Prix</a></nav>
   <button class="btn ghost in" id="close">Fermer</button>
@@ -164,7 +165,7 @@ body.acc{overflow:hidden}
 <section id="acc" role="main" aria-label="Accueil"><div>
 <h1 aria-label="Osirus Parfums"><span aria-hidden="true">Osirus</span><span aria-hidden="true">Parfums</span></h1>
 <p><span id="nbp">23</span> parfums, chacun avec son caractère. Fais tourner les flacons, vaporise-les, et trouve celui du moment.</p>
-<button class="btn" id="enter">Découvrir la collection</button></div></section>
+<button class="btn" id="enter">Découvrir la collection</button><div id="avis" hidden><p></p><button class="btn ghost" id="anim" hidden>Activer les animations</button></div></div></section>
 <div id="vit" class="vi" role="main" aria-label="Vitrine">
   <div id="cap"><h1 id="nm"></h1><p id="sub"></p></div>
   <div class="row"><button class="arr" id="prev" aria-label="Parfum précédent"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
@@ -244,14 +245,14 @@ footer{position:relative;z-index:3;padding:0 20px 9vh;display:flex;flex-wrap:wra
 <section id="prix" class="r"><div data-in><h2 id="fmt"></h2><p class="big"><span id="avg"></span> $</p><div id="shops"></div><button class="btn ghost" id="plus" aria-expanded="false" hidden></button><p class="dim" id="note"></p></div></section>
 </main>
 <footer class="in"><button class="btn ghost" id="back">Revenir à la vitrine</button><button class="btn" id="nxt">Parfum suivant</button></footer>
-<script src="lib/gsap.min.js?v=20261229"></script>
-<script src="lib/lenis.min.js?v=20261229"></script>
-<script src="parfums.js?v=20261229"></script>
-<script src="prix.js?v=p20261229"></script>
+<script src="lib/gsap.min.js?v=20261230"></script>
+<script src="lib/lenis.min.js?v=20261230"></script>
+<script src="parfums.js?v=20261230"></script>
+<script src="prix.js?v=p20261230"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],B=document.body,R=document.documentElement;R.classList.add('js');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,small=()=>innerWidth<=820;
+let FA=false;try{FA=localStorage.getItem('anim')==='1'}catch(_){}if(FA)document.documentElement.classList.add('anim');const calm=matchMedia('(prefers-reduced-motion:reduce)').matches&&!FA,small=()=>innerWidth<=820;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t),mod=(a,n)=>(a%n+n)%n;
 const L=PARFUMS.length,N=90,M=240;
 /* c = position dans la vitrine, open = 0 vitrine, 1 fiche */
@@ -262,21 +263,22 @@ let cur=0,open=false,busy=false,ready=false,lenis=null,phase=0,dragging=false;
 const g2=$('#cv').getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});const c2=g2?null:$('#cv').getContext('2d');let V2=null;if(!g2)$('#intro .dim').textContent='Défile pour lire sa fiche.';
 const opt={premultiplyAlpha:'premultiply',colorSpaceConversion:'none'};
 const tex=(im,t=g2.createTexture())=>{g2.activeTexture(g2.TEXTURE3);g2.bindTexture(g2.TEXTURE_2D,t);g2.texImage2D(g2.TEXTURE_2D,0,g2.RGBA,g2.RGBA,g2.UNSIGNED_BYTE,im);for(const[k,v]of[[g2.TEXTURE_WRAP_S,g2.CLAMP_TO_EDGE],[g2.TEXTURE_WRAP_T,g2.CLAMP_TO_EDGE],[g2.TEXTURE_MIN_FILTER,g2.LINEAR],[g2.TEXTURE_MAG_FILTER,g2.LINEAR]])g2.texParameteri(g2.TEXTURE_2D,k,v);im.close&&im.close();return t};
-const get=async u=>{const r=await fetch(u+'?v=20261229');if(!r.ok)throw 0;return r.blob()},tick=()=>new Promise(requestAnimationFrame);
+const get=async u=>{const e=window.PRE&&PRE[u];if(e){delete PRE[u];try{return await e}catch(_){}}const r=await fetch(u+'?v=20261230');if(!r.ok)throw 0;return r.blob()},tick=()=>new Promise(requestAnimationFrame);
 const MAXHD=small()?26:40;
 const bots=PARFUMS.map((p,i)=>({p,i,dir:'p/'+p.id+'/',hd:new Map(),sd:[],flow:null,blobs:new Map(),wait:new Set(),fr:null,shown:0,drag:0,spin:0,vel:0,live:0,lag:0,on:false,sdok:false}));
 const sheet=async(b,n)=>{let s=b.blobs.get(n);if(!s){s=await get(b.dir+String(n).padStart(2,'0')+'.webp');b.blobs.set(n,s)}return createImageBitmap(s,opt)};
 const cut=(b,sh,i)=>createImageBitmap(sh,(i%4)*b.p.W,(i>>2)*1328,b.p.W,1328,opt);
 /* une image nette de face pour chaque flacon, gardee en memoire */
-const loadFront=async b=>{if(b.fr)return;if(!g2){b.fr=await createImageBitmap(await get(b.dir+'f.webp'));return}b.fr=tex(await createImageBitmap(await get(b.dir+'f.webp'),opt))};
-const wantHD=async(b,k)=>{k=mod(k,M);if(b.hd.has(k)){const t=b.hd.get(k);b.hd.delete(k);b.hd.set(k,t);return}const n=k>>3;if(b.wait.has(n)||b.wait.size>1||!b.on)return;b.wait.add(n);
+const gate=async()=>{while(Z.on&&!Z.ok)await new Promise(r=>setTimeout(r,60))};
+const loadFront=b=>b.fr?Promise.resolve():b.fp||(b.fp=front1(b).finally(()=>{b.fp=null})),front1=async b=>{if(b.i!==Z.i)await gate();if(!g2){b.fr=await createImageBitmap(await get(b.dir+'f.webp'));return}b.fr=tex(await createImageBitmap(await get(b.dir+'f.webp'),opt))};
+const wantHD=async(b,k)=>{if(b.lite)return;k=mod(k,M);if(b.hd.has(k)){const t=b.hd.get(k);b.hd.delete(k);b.hd.set(k,t);return}const n=k>>3;if(b.wait.has(n)||b.wait.size>1||!b.on)return;b.wait.add(n);
  try{const sh=await sheet(b,n);for(let i=0;i<8;i++){const q=n*8+i;if(b.hd.has(q)||!b.on)continue;const im=await cut(b,sh,i);await tick();if(!b.on){im.close();break}let t;if(b.hd.size>=Math.max(14,Math.round(MAXHD*540/b.p.W))){const o=b.hd.keys().next().value;t=b.hd.get(o);b.hd.delete(o)}b.hd.set(q,tex(im,t))}sh.close()}catch(e){}b.wait.delete(n)};
-const wake=async b=>{if(b.on||!g2)return;b.on=true;try{if(!b.flow){const i=await createImageBitmap(await get(b.dir+'flow.png'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!b.on)return;b.flow=tex(i)}if(b.p.ch&&!b.ct)b.ct=tex(await createImageBitmap(await get(b.dir+'ch.webp'),opt));
+const wake=async b=>{if(b.on||!g2)return;b.on=true;try{await gate();if(!b.on)return;if(!b.flow){const i=await createImageBitmap(await get(b.dir+'flow.webp'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!b.on)return;b.flow=tex(i)}if(b.p.ch&&!b.ct)b.ct=tex(await createImageBitmap(await get(b.dir+'ch.webp'),opt));
   const f=b.p.front>>3;for(const n of[f,f+1,f-1,f+2,f-2]){await new Promise(r=>setTimeout(r,20));while(b.wait.size>1&&b.on)await tick();if(!b.on)return;await wantHD(b,mod(n,30)*8+3)}
   b.near=true;for(let n=0;n<6;n++){if(!b.on)return;const s=await createImageBitmap(await get(b.dir+'s'+n+'.webp'),opt);for(let i=0;i<20;i++){if(!b.on)break;b.sd[n*20+i]=tex(await createImageBitmap(s,(i%10)*b.p.sw,i<10?0:600,b.p.sw,600,opt));if(i%4===3)await tick()}s.close()}b.sdok=b.on&&b.sd.filter(Boolean).length===120;if(b.on&&!open&&!busy)await loadFX(b)}catch(e){}};
 const sleep=b=>{if(!b.on||Z.on&&b.i===Z.i)return;b.on=b.near=b.sdok=false;b.live=0;for(const t of b.hd.values())g2.deleteTexture(t);for(const t of b.sd)t&&g2.deleteTexture(t);b.flow&&g2.deleteTexture(b.flow);b.ct&&g2.deleteTexture(b.ct);b.ct=null;b.hd.clear();b.sd=[];b.flow=null;b.shown=b.drag=b.vel=0;if(small())b.blobs.clear()};
 if(g2){const vs='attribute vec2 a;uniform vec4 rc;uniform vec3 rt;varying vec2 v;void main(){v=a;vec2 p=vec2(rc.x+a.x*rc.z,rc.y-a.y*rc.w),c=vec2(rc.x+rc.z*.5,rc.y-rc.w*rt.z),d=(p-c)*vec2(rt.y,1.);float s=sin(rt.x),k=cos(rt.x);d=vec2(d.x*k-d.y*s,d.x*s+d.y*k)/vec2(rt.y,1.);gl_Position=vec4(c+d,0.,1.);}',fs=`precision highp float;varying vec2 v;uniform sampler2D A,B,F;uniform vec2 ta,tb;uniform vec3 dm;uniform vec4 lq,lw,m1,m2,sl,lv;uniform vec3 hs;uniform vec2 lb;uniform float fy;uniform sampler2D W;uniform float t,mu,lx,on,dim,rf,al;uniform vec3 tint;
-vec2 fl(vec2 tile,vec2 p){vec2 z=vec2(dm.y,166.),q=clamp(p*z,vec2(.5),z-.5);return((texture2D(F,(tile*z+q)/vec2(32.*dm.y,2490.)).rg*255.-127.5)/127.5*dm.z)/vec2(dm.x,1328.)*mu;}
+vec2 fl(vec2 tile,vec2 p){vec2 z=vec2(dm.y,166.),q=clamp(p*z,vec2(.5),z-.5);vec2 u=(tile*z+q)/vec2(32.*dm.y,4980.);return((vec2(texture2D(F,u).r,texture2D(F,u+vec2(0.,.5)).r)*255.-127.5)/127.5*dm.z)/vec2(dm.x,1328.)*mu;}
 vec4 get(vec2 p){if(p.x<0.||p.x>1.||p.y<0.||p.y>1.)return vec4(0.);if(on<.5)return texture2D(A,p);return mix(texture2D(A,p-t*fl(ta,p)),texture2D(B,p-(1.-t)*fl(tb,p)),t);}
 float hw(float y){float t=(y-lq.x)*.01;return lw.x+t*(lw.y+t*(lw.z+t*(lw.w+t*lq.z)));}
 /* hauteur du liquide contre la paroi, a l'angle (X,Z): somme des modes d'oscillation dans un cylindre */
@@ -327,7 +329,7 @@ const bind=(u,t)=>{g2.activeTexture(g2.TEXTURE0+u);g2.bindTexture(g2.TEXTURE_2D,
 /* x centre, base y, h hauteur de cadre, en pixels CSS */
 const draw=(b,x,base,h,dim,lx,rf,im,al=1,rot=0,sh=0,hp=0)=>{if(c2&&b.fr&&dim>.01){const w=h*b.p.W/1328;c2.globalAlpha=Math.min(1,dim);c2.drawImage(b.fr,x-w/2,base-h*.9443,w,h);const by=base+h*((p0=>p0.bt?p0.bt[Math.round(mod(p0.th[p0.front]+b.shown/N,1)*24)%24]:1254)(b.p)/1328-.9443);c2.save();c2.translate(0,2*by);c2.scale(1,-1);c2.globalAlpha=Math.min(1,dim)*.12;c2.beginPath();c2.rect(x-w/2,by-h*.25,w,h*.25);c2.clip();c2.drawImage(b.fr,x-w/2,base-h*.9443,w,h);c2.restore();return}if(!V2||!b.fr)return;const p=b.p,w=h*p.W/1328,W=innerWidth,H=innerHeight,top=base-h*.9443;if(x+w<0||x-w>W||dim<.01)return;
  let A=b.fr,Bx=b.fr,on=0,tt=0,ka=0,kb=0,mu=1;
- if(im){A=Bx=im}else if(b.on&&b.flow){const q=mod(p.th[p.front]+b.shown/N,1),T=p.th;let a=0,z=M;while(z-a>1){const m=(a+z)>>1;T[m]<=q?a=m:z=m}const k=a,j=(k+1)%M,dir=b.lag<0?-1:1;
+ if(im){A=Bx=im}else if(b.on&&b.flow&&!(b.lite&&Math.abs(mod(b.shown+N/2,N)-N/2)<.45)){const q=mod(p.th[p.front]+b.shown/N,1),T=p.th;let a=0,z=M;while(z-a>1){const m=(a+z)>>1;T[m]<=q?a=m:z=m}const k=a,j=(k+1)%M,dir=b.lag<0?-1:1;
   if(Math.abs(b.lag)<30&&!b.turn){wantHD(b,k);wantHD(b,j);for(let i=2;i<12;i+=3)wantHD(b,dir>0?j+i:k-i)}
   if(b.hd.has(k)&&b.hd.has(j)){A=b.hd.get(k);Bx=b.hd.get(j);on=1;tt=(q-T[k])/(T[k+1]-T[k]);ka=kb=k}
   else{const e=k&~1,s0=b.sd[e/2],s1=b.sd[((e+2)%M)/2];if(s0&&s1){A=s0;Bx=s1;on=1;mu=2;tt=(q-T[e])/(T[e+2]-T[e]);ka=e;kb=e+1}}}
@@ -436,14 +438,18 @@ const dust=(side,x,y,h)=>{if(!V6||calm||Z.d<=0||Z.g>=1)return;const W=innerWidth
 const fog=()=>{if(!V5||Z.f<=0)return;const W=innerWidth,H=innerHeight,c=PARFUMS[Z.i].tint;g2.useProgram(V5.P);g2.uniform2f(V5.r,W,H);g2.uniform2f(V5.o,(Z.x-W/2)/H,.5-Z.y/H);g2.uniform1f(V5.t,Z.t);g2.uniform1f(V5.f,Z.f);g2.uniform1f(V5.k,Z.k);g2.uniform3f(V5.c,mix(1,c[0],.45),mix(1,c[1],.45),mix(1,c[2],.45));g2.drawArrays(g2.TRIANGLE_STRIP,0,4);g2.useProgram(V5.main)};
 const hero=(now,dt)=>{const b=bots[Z.i],W=innerWidth,H=innerHeight,m=small(),p=b.p,top=p.cb?(p.cb[1]-p.cb[2])/1328:p.pt/1328,h0=m?clamp((H*.95-(Z.bb||(Z.bb=$('#enter').getBoundingClientRect().bottom))-34)/(.9443-top),H*.30,Math.min(H*.6,W*1.42)):Math.min(H*(g2?.93:.88),W*.66),x0=(m?W*.52:W*.725),h=h0*Z.z*(1-S.press*.045),x=mix(W*.5,x0,clamp(Z.x0===undefined?1:Z.x0,0,1))-S.mx*W*.012,y=(m?.95:.925)*H-S.my*H*.006-Z.u*H;
  S.x=x;S.y=(m?.95:.925)*H;S.h=h;Z.x=x+(p.jet[0]-p.W/2)*h/1328;Z.y=y-h*.9443+(p.jet[1]+(p.hd?p.hd[1]:0)*F.hp)*h/1328;Z.s+=dt;
- if(!b.fr||!Z.a)return;const sw=calm?0:(Math.sin(now/2700)*N*.085-S.mx*N*.045)*Z.w,was=b.shown;b.shown=Z.r+sw;b.lag=b.lag*.75+(b.shown-was)/Math.max(dt,.004)*.25;b.drag=0;slosh(b,x,h,dt);
+ if(!b.fr||!Z.a)return;Z.h=(Z.h||0)+((b.lite||!b.hd.size?0:1)-(Z.h||0))*(1-Math.exp(-dt*1.3));const sw=calm?0:(Math.sin(now/2700)*N*.085-S.mx*N*.045)*Z.w*Z.h,was=b.shown;b.shown=Z.r+sw;b.lag=b.lag*.75+(b.shown-was)/Math.max(dt,.004)*.25;b.drag=0;slosh(b,x,h,dt);
  const lx=S.mx*.8+Math.sin(b.shown/N*6.283)*.6,rf=.34*Math.max(0,1-Math.abs(Z.u)*9)*Math.max(0,1-Math.abs(Z.q)*7);dust(-1,x,y,h);
  if(Z.on2<1||!b.fx)draw(b,x,y,h,Z.a,lx,rf,null,Math.min(1,Z.a*1.4),Z.q);
  if(Z.on2>0&&b.fx){draw(b,x,y,h,1,lx,.34,b.fx.nu,Z.on2,0,0,F.hp);if(b.fx.cap&&Z.ca>0)draw(b,x+Z.cx*h,y-Z.ce*h,h,1,lx,.3*Math.max(0,1-Z.ce*7),b.fx.cap,Z.on2*Z.ca,Z.cr,1247-p.cb[1])}
  if(F.t>0&&b.fx)jet(b,x,y,h,Math.max(.9,Math.min(1.5,Z.x/h*1328/1180*1.15)));dust(1,x,y,h)};
 /* les 120 angles legers d'abord : le flacon peut tourner tout de suite, les images fines suivent */
-const heroLoad=async b=>{await loadFront(b);if(!g2)return;b.on=true;const fl=(async()=>{const i=await createImageBitmap(await get(b.dir+'flow.png'),{premultiplyAlpha:'none',colorSpaceConversion:'none'});b.flow=tex(i)})();
- await Promise.all([0,1,2,3,4,5].map(async n=>{const s=await createImageBitmap(await get(b.dir+'s'+n+'.webp'),opt);for(let i=0;i<20;i++){b.sd[n*20+i]=tex(await createImageBitmap(s,(i%10)*b.p.sw,i<10?0:600,b.p.sw,600,opt));if(i%5===4)await tick()}s.close()}));await fl;await loadFX(b);b.near=b.sdok=true};
+const heroLoad=async(b,pr)=>{if(!g2){await loadFront(b);return}b.on=b.lite=true;let n=0;const T=p=>p.then(x=>{pr(++n/4);return x});
+ await Promise.all([T(loadFront(b)),T(loadFX(b)),T(get(b.dir+'fl.webp')).then(async x=>{b.flow=tex(await createImageBitmap(x,{premultiplyAlpha:'none',colorSpaceConversion:'none'}))}),T(get(b.dir+'l.webp')).then(async x=>{const s=await createImageBitmap(x,opt),w=s.width/20,h=s.height/6;for(let i=0;i<120;i++){b.sd[i]=tex(await createImageBitmap(s,(i%20)*w,(i/20|0)*h,w,h,opt));if(i%12===11)await tick()}s.close()})]);b.near=b.sdok=true};
+/* puis les images fines, pendant et apres l'arrivee */
+const heroMore=async b=>{if(!g2)return;const ok=()=>b.on&&Z.on&&!Z.go,f=b.p.front>>3,fl=get(b.dir+'flow.webp');fl.catch(()=>{});for(const n of[f,mod(f-1,30)])b.blobs.set(n,await get(b.dir+String(n).padStart(2,'0')+'.webp'));const x=await fl;
+ while(ok()&&Z.tl&&Z.tl.isActive()&&Z.tl.time()<3.4)await new Promise(r=>setTimeout(r,60));if(!ok())return;const i=await createImageBitmap(x,{premultiplyAlpha:'none',colorSpaceConversion:'none'});if(!ok())return;b.flow=tex(i,b.flow);b.lite=false;Z.ok=true;
+ for(let n=0;n<6;n++){const s=await createImageBitmap(await get(b.dir+'s'+n+'.webp'),opt);for(let i=0;i<20&&ok();i++){const c=await createImageBitmap(s,(i%10)*b.p.sw,i<10?0:600,b.p.sw,600,opt);if(!ok())break;tex(c,b.sd[n*20+i]);if(i%4===3)await tick()}s.close();if(!ok())return}};
 let vt=null;
 const spray=()=>{const b=bots[cur];if(!open||busy||!b.fx||vt&&vt.isActive())return;if(scrollY>40){lenis?lenis.scrollTo(0,{duration:1,onComplete:spray}):(scrollTo(0,0),spray());return}
  b.vel=0;b.drag=mod(b.drag+N/2,N)-N/2;b.shown=mod(b.shown+N/2,N)-N/2;const far=Math.abs(b.shown),p=b.p,cb=p.cb,H0=cb?(1247-cb[1])/1328:0,sd=p.flip?1:-1;Object.assign(F,{k:0,sx:0,sc:1,e:H0,side:0,z:0,rot:0,al:1,t:-1,g:1,hp:0});b.hold=true;document.body.classList.add('jet');
@@ -586,7 +592,7 @@ const stats=()=>{const A=PARFUMS.map((p,i)=>({p,i,c:cost(p).avg})),T=A.reduce((a
  $('#ss').innerHTML=SAI.map((n,j)=>{const k=PARFUMS.filter(p=>inS(p,j)).length;return`<li><button aria-pressed="false" aria-label="${n}, ${k} parfums sur ${L}, voir les flacons"><i class="arch" style="--v:${k/L*100}%;--n:${j}"></i><b>${n}</b>${k} sur ${L}</button></li>`}).join('');
  $('#nt').innerHTML=[...N0].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n,k],j)=>`<span style="font-size:${40-j*4}px">${n}<sup>${k}</sup></span>`).join('');sai=-1;grid(0)};
 let tri=0,gA=null;const grid=(m,quick)=>{tri=m;let A=PARFUMS.map((p,i)=>({p,i,c:cost(p).avg}));if(sai>=0)A=A.filter(x=>inS(x.p,sai));if(m===1)A.sort((a,b)=>a.c-b.c);if(m===2)A.sort((a,b)=>b.p.ten[0]+b.p.ten[1]-a.p.ten[0]-a.p.ten[1]);if(m===0&&sai>=0)A.sort((a,b)=>b.p.sea[SI[sai]][0]-a.p.sea[SI[sai]][0]);
- const html=A.map(({p,i,c})=>`<li><button data-i="${i}" style="--c:${hex(p.tint)}"><img src="p/${p.id}/t.webp?v=20261229" alt="Flacon de ${p.name}" loading="lazy" decoding="async" height="172"><b>${p.name}</b><span>${p.brand}</span><span>${m===2?p.ten[0]+' à '+p.ten[1]+' h':nb(c)+'\u00a0$'}</span>${sai>=0?`<em>${p.sea[SI[sai]][1]}</em>`:''}</button></li>`).join(''),live=$('#all').classList.contains('on')&&!calm,put=()=>{$('#gr').innerHTML=html;$('#gt').textContent=sai<0?'Tous les flacons':`${A.length} flacons à porter ${DE[sai]}`;$('#gn').textContent=sai<0?'Clique sur une saison pour voir ce qui lui va.':`Sur les ${L} de la collection, du plus au moins indiqué.`;if(m&&sai>=0)$('#gn').textContent=`Sur les ${L} de la collection, ${m===1?'du moins cher au plus cher':'de la meilleure tenue à la plus courte'}.`};
+ const html=A.map(({p,i,c})=>`<li><button data-i="${i}" style="--c:${hex(p.tint)}"><img src="p/${p.id}/t.webp?v=20261230" alt="Flacon de ${p.name}" loading="lazy" decoding="async" height="172"><b>${p.name}</b><span>${p.brand}</span><span>${m===2?p.ten[0]+' à '+p.ten[1]+' h':nb(c)+'\u00a0$'}</span>${sai>=0?`<em>${p.sea[SI[sai]][1]}</em>`:''}</button></li>`).join(''),live=$('#all').classList.contains('on')&&!calm,put=()=>{$('#gr').innerHTML=html;$('#gt').textContent=sai<0?'Tous les flacons':`${A.length} flacons à porter ${DE[sai]}`;$('#gn').textContent=sai<0?'Clique sur une saison pour voir ce qui lui va.':`Sur les ${L} de la collection, du plus au moins indiqué.`;if(m&&sai>=0)$('#gn').textContent=`Sur les ${L} de la collection, ${m===1?'du moins cher au plus cher':'de la meilleure tenue à la plus courte'}.`};
  $$('#tri button').forEach((b,j)=>b.setAttribute('aria-pressed',j===m));$$('#sai button').forEach((b,j)=>b.setAttribute('aria-pressed',j===sai+1));$$('#ss button').forEach((b,j)=>b.setAttribute('aria-pressed',j===sai));
  gA&&gA.kill();gA=null;if(!live||!$('#gr').children.length){put();return}const H=$('#gr').offsetHeight;$('#gr').style.minHeight=H+'px';
  gA=gsap.timeline().to('#gr li',{opacity:0,y:-14,scale:.96,duration:.20,ease:'power2.in',stagger:{amount:.10}}).add(()=>{put();gsap.from('#gr li',{opacity:0,y:30,scale:.94,duration:.75,ease:'expo.out',stagger:{amount:.32},clearProps:'all'})}).to('#gr',{minHeight:0,duration:.6,ease:'power2.inOut'},'+=.1')};
@@ -656,7 +662,7 @@ const arrive=b=>{if(Z.go)return;if(calm||!g2||!b.sdok){Z.a=1;Z.w=0;Z.d=0;return}
  .add(()=>{wave(2);kick(b,18,-10,-46)},2.76).to(S,{press:.75,duration:.09,ease:'power2.out'},2.76).to(S,{press:0,duration:1.0,ease:'elastic.out(1,.42)'},2.86)
  .to(Z,{l:1,duration:.10,ease:'power2.out'},2.76).to(Z,{l:0,duration:1.7,ease:'power2.out'},2.87).to(Z,{b:.55,duration:.16,ease:'power2.out'},2.76).to(Z,{b:0,duration:1.8,ease:'power3.out'},2.93).to(Z,{w:1,duration:2.4,ease:'sine.inOut'},3.3)};
 if(Z.on)$('#nbp').textContent=L;if(Z.on)$$('#acc h1 span').forEach(s=>s.innerHTML=[...s.textContent].map(c=>`<i>${c}</i>`).join(''));
-const enter=()=>{if(!Z.on||Z.go)return;if(!ready){setTimeout(enter,120);return}Z.go=true;const b=bots[Z.i],L0=$$('#acc h1 i').reverse(),fin=()=>{B.classList.remove('acc');Z.on=false;F.hp=0;F.t=-1;S.press=0;activate(cur);measure();$('#open').focus({preventScroll:true})};
+const enter=async()=>{if(!Z.on||Z.go||Z.w8)return;const b=bots[Z.i];if(!ready||!calm&&V5&&!b.fx){Z.w8=true;const e=$('#enter'),t=e.textContent;e.textContent='Un instant\u2026';const t0=performance.now();while((!ready||!b.fx)&&(performance.now()-t0<12000||!ready))await new Promise(r=>setTimeout(r,60));e.textContent=t;Z.w8=false}Z.go=Z.ok=true;B.classList.remove('hl');for(const d of[0,1,-1])loadFront(bots[mod(cur+d,L)]).catch(()=>{});const L0=$$('#acc h1 i').reverse(),fin=()=>{B.classList.remove('acc');Z.on=false;F.hp=0;F.t=-1;S.press=0;activate(cur);measure();$('#open').focus({preventScroll:true})};
  if(calm||!V5||!b.fx){gsap.timeline().to('#acc',{opacity:0,filter:'blur(12px)',duration:calm?0:.6}).add(()=>{fin();$('#acc').remove()}).fromTo(['#cv','#vit'],{opacity:0},{opacity:1,duration:calm?0:.9,clearProps:'opacity'});return}
  const D=2.6,t=gsap.timeline({onComplete:()=>{Z.f=0;$('#acc').remove()}}),c0=1.42,H0=b.p.cb?(1247-b.p.cb[1])/1328:0,sd=b.p.flip?1:-1;Z.t=0;Z.tl&&Z.tl.kill();gsap.killTweensOf(Z);S.press=0;const v0=b.shown;Z.w=0;Z.r=v0;
  gsap.timeline().to(Z,{r:Math.ceil(v0/N+.35)*N,duration:1.22,ease:'power2.inOut'},0).to(Z,{z:1,u:0,q:0,x0:1,a:1,l:0,duration:.5,ease:'power2.out'},0).to(Z,{b:.35,duration:1.0,ease:'power2.in'},.1).to(S,{press:.5,duration:.16,ease:'power2.out'},0).to(S,{press:-.25,duration:.5,ease:'sine.inOut'},.18).to(S,{press:0,duration:.35,ease:'sine.out'},.70)
@@ -668,14 +674,15 @@ const enter=()=>{if(!Z.on||Z.go)return;if(!ready){setTimeout(enter,120);return}Z
  .to(Z,{t:4.2,duration:4.2,ease:'none'},c0+.22).fromTo(Z,{f:.001},{f:1,duration:1.75,ease:'power1.in',immediateRender:false},c0+.30).add(fin,c0+2.06)
  .fromTo(S,{cam:-3.4},{cam:0,duration:2.5,ease:'expo.out',immediateRender:false},c0+2.06).to(Z,{k:1,duration:2.1,ease:'sine.inOut'},c0+2.08).add(()=>wave(2.2),c0+2.35)
  .fromTo('#vit',{opacity:0},{opacity:1,duration:.9,ease:'power1.inOut',clearProps:'opacity'},c0+3.05).fromTo('#nm,#sub',{y:26},{y:0,duration:1.3,ease:'expo.out',stagger:.08,clearProps:'transform'},c0+3.05).fromTo('#vit .row',{y:34},{y:0,duration:1.3,ease:'expo.out',clearProps:'transform'},c0+3.15).fromTo('header',{opacity:0},{opacity:1,duration:1.1,clearProps:'opacity'},c0+3.2)};
+if(Z.on&&(calm||!g2)){$('#avis').hidden=false;$('#avis p').textContent=g2?'Ton appareil demande de réduire les animations, alors elles sont coupées.':'Les animations sont coupées, car l\'accélération graphique est désactivée dans ce navigateur.';$('#anim').hidden=!g2;$('#anim').onclick=()=>{try{localStorage.setItem('anim','1')}catch(_){}location.reload()}}
 $('#enter').addEventListener('click',then(enter));addEventListener('wheel',e=>{Z.on&&e.deltaY>12&&enter()},{passive:true});
-if(Z.on&&!calm)gsap.timeline().from('#acc h1 i',{opacity:0,yPercent:36,filter:'blur(14px)',duration:1.5,ease:'expo.out',stagger:.045},.15).from('#acc p',{opacity:0,y:20,duration:1.2,ease:'expo.out'},.75).from('#enter',{opacity:0,y:20,duration:1.2,ease:'expo.out',clearProps:'opacity,transform'},.95);
+B.classList.remove('attente');if(Z.on&&!calm)gsap.timeline().from('#acc h1 i',{opacity:0,yPercent:36,filter:'blur(14px)',duration:1.5,ease:'expo.out',stagger:.045},.15).from('#acc p',{opacity:0,y:20,duration:1.2,ease:'expo.out'},.75).from('#enter',{opacity:0,y:20,duration:1.2,ease:'expo.out',clearProps:'opacity,transform'},.95);
 
 /* ---------- Depart ---------- */
 if(window.Lenis&&!calm){lenis=new Lenis({lerp:.085,wheelMultiplier:.95});lenis.stop()}else R.style.overflow='hidden';
 addEventListener('resize',size);document.fonts&&document.fonts.ready.then(measure);
-(async()=>{const h=PARFUMS.findIndex(p=>p.id===wantId()),i=Math.max(0,h);S.c=cur=i;S.tint=[...PARFUMS[i].tint];size();const ld=$('#load');ld.style.transform='scaleX(.3)';await loadFront(bots[i]);ld.style.transform='scaleX(.7)';activate(i);await Promise.all([1,-1].map(d=>loadFront(bots[mod(i+d,L)]).catch(()=>{})));ld.style.transform='none';B.classList.add('ready');ready=true;requestAnimationFrame(frame);if(Z.on){const z=bots[Z.i];heroLoad(z).then(()=>arrive(z)).catch(()=>{Z.a=1})}if(h>=0)go();else if(/collection\/?$/.test(location.pathname))all(true,false);
- for(const b of bots)await loadFront(b).catch(()=>{})})();
+(async()=>{const h=PARFUMS.findIndex(p=>p.id===wantId()),i=Math.max(0,h);S.c=cur=i;S.tint=[...PARFUMS[i].tint];size();const ld=$('#load');ld.style.transform='scaleX(.15)';Z.on&&B.classList.add('hl');await loadFront(bots[Z.on?Z.i:i]);Z.on||(ld.style.transform='scaleX(.7)');activate(i);if(!Z.on)await Promise.all([1,-1].map(d=>loadFront(bots[mod(i+d,L)]).catch(()=>{})));Z.on||(ld.style.transform='none');B.classList.add('ready');ready=true;requestAnimationFrame(frame);if(Z.on){const z=bots[Z.i];heroLoad(z,k=>{ld.style.transform=`scaleX(${.15+.85*k})`}).then(()=>{B.classList.remove('hl');arrive(z);return heroMore(z)}).catch(()=>{Z.a=1}).then(()=>{Z.ok=true;B.classList.remove('hl')})}if(h>=0)go();else if(/collection\/?$/.test(location.pathname))all(true,false);
+ await gate();for(const b of bots)await loadFront(b).catch(()=>{})})();
 }
 </script>
 </body>
