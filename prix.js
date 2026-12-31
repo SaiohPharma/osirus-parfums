@@ -17,7 +17,7 @@ const PRIX={
 ["The Fragrance Shop",47.99,0,"https://www.thefragranceshop.ca/Lattafa-His-Confession-For-Him-100-ml-3.4-Fl.-Oz.","2026/12/31"]],
 "sauvage":[
 ["Perfume Online",167.35,0,"https://perfumeonline.ca/products/dior-sauvage","2026/12/31"],
-["Dior",200,1,"https://www.dior.com/en_ca/beauty/products/sauvage-eau-de-parfum-Y0785220.html","2026/12/31"],
+["Dior",200.0,1,"https://www.dior.com/en_ca/beauty/products/sauvage-eau-de-parfum-Y0785220.html","2026/12/31"],
 ["FragranceBuy",167.34,0,"https://fragrancebuy.ca/products/sauvageedpedition-man","2026/12/31"],
 ["Parfum en ligne",167.35,0,"https://parfumenligne.ca/products/dior-sauvage","2026/12/31"]],
 "eternal":[
@@ -40,7 +40,7 @@ const PRIX={
 ["FragranceBuy",125,0,"https://fragrancebuy.ca/products/giorgioarmanicodeleparfum-man","2026/12/31"],
 ["Armani Beauty",195,1,"https://www.armani-beauty.ca/en_CA/fragrances/men-s-fragrances/armani-code-parfum/3614273604895.html","2026/12/31"],
 ["The Fragrance Shop",134.99,0,"https://www.thefragranceshop.ca/giorgio-armani-armani-code-parfum-refillable-spray-for-him-75ml","2026/12/31"],
-["Le Parfumier",179,1,"https://leparfumier.com/en/products/armani-code-for-men-parfum","2026/12/31"]],
+["Le Parfumier",179.0,1,"https://leparfumier.com/en/products/armani-code-for-men-parfum","2026/12/31"]],
 "dreams":[
 ["FragranceBuy",46.95,1,"https://fragrancebuy.ca/products/khadlajislanddreams-man","2026/12/31"],
 ["Prestige Fragrances",55.99,1,"https://prestigefragrances.ca/products/khadlaj-island-dreams-edp-100ml","2026/12/31"],
@@ -64,7 +64,7 @@ const PRIX={
 "azzp":[
 ["Perfume Online",104.95,0,"https://perfumeonline.ca/products/azzaro-most-wanted-parfum","2026/12/31"],
 ["The Fragrance Shop",119.99,0,"https://www.thefragranceshop.ca/Azzaro-The-Most-Wanted-Parfum-For-Him-100ml-3.3Fl.oz","2026/12/31"],
-["Le Parfumier",159,1,"https://leparfumier.com/en/products/azzaro-the-most-wanted-for-men-parfum","2026/12/31"]],
+["Le Parfumier",159.0,1,"https://leparfumier.com/en/products/azzaro-the-most-wanted-for-men-parfum","2026/12/31"]],
 "gio":[
 ["Perfume Online",138.95,0,"https://perfumeonline.ca/products/armani-acqua-di-gio-profondo","2026/12/31"],
 ["Armani Beauty",190,1,"https://www.armani-beauty.ca/en_CA/fragrances/men-s-fragrances/acqua-di-gio-profondo-eau-de-parfum/3614273953825.html","2026/12/31"]],
