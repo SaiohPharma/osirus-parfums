@@ -1,6 +1,6 @@
 /* Prix verifies a la source. Chaque ligne : [boutique, prix CAD avant taxes, en stock (1 ou 0), lien, date de verification]. */
 /* Suivi maison, pour les parfums sans historique public : [date, prix]. */
-const SUIVI={"aventus":[["2026/12/26",16.95]],"grandsoir":[["2026/12/26",20.95]]};
+const SUIVI={"aventus":[["2026/12/26",16.95]],"grandsoir":[["2026/12/26",20.95]],"total":[["2026/12/31",2172]]};
 const PRIX={
 "habik":[
 ["Fragrance Canada",39.95,1,"https://fragrancecanada.ca/fr/products/lattafa-habik-100ml-edp-spray-m","2026/12/31"],
@@ -39,7 +39,8 @@ const PRIX={
 ["Parfum en ligne",123.95,0,"https://parfumenligne.ca/products/armani-code-le-parfum","2026/12/31"],
 ["FragranceBuy",125,0,"https://fragrancebuy.ca/products/giorgioarmanicodeleparfum-man","2026/12/31"],
 ["Armani Beauty",195,1,"https://www.armani-beauty.ca/en_CA/fragrances/men-s-fragrances/armani-code-parfum/3614273604895.html","2026/12/31"],
-["The Fragrance Shop",134.99,0,"https://www.thefragranceshop.ca/giorgio-armani-armani-code-parfum-refillable-spray-for-him-75ml","2026/12/31"]],
+["The Fragrance Shop",134.99,0,"https://www.thefragranceshop.ca/giorgio-armani-armani-code-parfum-refillable-spray-for-him-75ml","2026/12/31"],
+["Le Parfumier",179,1,"https://leparfumier.com/en/products/armani-code-for-men-parfum","2026/12/31"]],
 "dreams":[
 ["FragranceBuy",46.95,1,"https://fragrancebuy.ca/products/khadlajislanddreams-man","2026/12/31"],
 ["Prestige Fragrances",55.99,1,"https://prestigefragrances.ca/products/khadlaj-island-dreams-edp-100ml","2026/12/31"],

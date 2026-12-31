@@ -44,8 +44,8 @@ def lire(url):
 
 
 def devise(html):
-    m = re.search(r'og:price:currency"\s+content="([A-Z]{3})"', html) or re.search(r'"priceCurrency"\s*:\s*"([A-Z]{3})"', html) \
-        or re.search(r'Shopify\.currency\s*=\s*\{"active":"([A-Z]{3})"', html)
+    m = re.search(r'Shopify\.currency\s*=\s*\{"active":"([A-Z]{3})"', html) or re.search(r'og:price:currency"\s+content="([A-Z]{3})"', html) \
+        or re.search(r'"priceCurrency"\s*:\s*"([A-Z]{3})"', html)
     return m and m.group(1)
 
 
@@ -56,7 +56,7 @@ def shopify(url, ml):
     vs = json.loads(lire(base + ".js"))["variants"]
     if len(vs) > 1:
         bon = [v for v in vs if re.search(rf"(?<!\d){ml}\s*ml", v["title"], re.I)
-               and not re.search(r"tester|decant|sample|preowned|final sale|damaged|refill-|set\b|no cello", v["title"], re.I)]
+               and not re.search(r"tester|decant|sample|preowned|final sale|damaged|demonstration|gift set|refill-|set\b|no cello", v["title"], re.I)]
         bon = bon or [v for v in vs if re.search(r"full bottle", v["title"], re.I)]
         if not bon:
             raise ValueError("format introuvable")
@@ -65,7 +65,7 @@ def shopify(url, ml):
     return v["price"] / 100, int(bool(v["available"]))
 
 
-def page(url):
+def page(url, ml):
     html = lire(url)
     txt = re.sub(r"\s+", " ", html)
     if "thefragranceshop.ca" in url:
@@ -85,6 +85,10 @@ def page(url):
             if isinstance(o, list):
                 pile += o
             elif isinstance(o, dict):
+                if isinstance(o.get("offers"), dict) and o.get("size"):  # une offre par format : garder la bonne
+                    t = re.match(r"\s*(\d+)", str(o["size"]))
+                    if not t or int(t.group(1)) != ml or re.search("refill|recharge", str(o["size"]), re.I):
+                        continue
                 if "price" in o and o.get("priceCurrency") == "CAD":
                     offres.append(o)
                 pile += [x for x in o.values() if isinstance(x, (dict, list))]
@@ -99,6 +103,13 @@ def suivre(tete, prix):
     if not m:
         return tete
     suivi = json.loads(m.group(1))
+    # valeur de toute la collection, un point par jour ; meme calcul que la page (cost)
+    total = 0
+    for lignes in prix.values():
+        bons = [l for l in lignes if l[1] > 0]
+        bons = [l for l in bons if l[2]] or bons
+        total += int(sum(l[1] for l in bons) / len(bons) + .5) if bons else 0
+    suivi["total"] = [p for p in suivi.get("total", []) if p[0] != JOUR] + [[JOUR, total]]
     for pid, points in suivi.items():
         lignes = prix.get(pid) or []
         if not lignes:
@@ -118,7 +129,7 @@ def main():
         for l in lignes:
             nom, ancien, stock, url, _ = l
             try:
-                p, s = shopify(url, FORMAT.get(pid, 100)) if "/products/" in url and "dior.com" not in url else page(url)
+                p, s = shopify(url, FORMAT.get(pid, 100)) if "/products/" in url and "dior.com" not in url else page(url, FORMAT.get(pid, 100))
                 if not ancien * .4 <= p <= ancien * 2.5:
                     raise ValueError(f"prix improbable {p}")
                 if (p, s) != (ancien, stock):
