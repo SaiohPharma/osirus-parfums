@@ -1,4 +1,6 @@
 /* Prix verifies a la source. Chaque ligne : [boutique, prix CAD avant taxes, en stock (1 ou 0), lien, date de verification]. */
+/* Suivi maison, pour les parfums sans historique public : [date, prix]. */
+const SUIVI={"aventus":[["2026/12/26",16.95]],"grandsoir":[["2026/12/26",20.95]]};
 const PRIX={
 "habik":[
 ["Fragrance Canada",39.95,1,"https://fragrancecanada.ca/fr/products/lattafa-habik-100ml-edp-spray-m","2026/12/30"],

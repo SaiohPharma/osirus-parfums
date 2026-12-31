@@ -93,6 +93,22 @@ def page(url):
     return float(offres[0]["price"]), int("OutOfStock" not in str(offres[0].get("availability", "")))
 
 
+def suivre(tete, prix):
+    """Parfums sans historique public : un point quand le prix moyen change, sinon un par mois."""
+    m = re.search(r"const SUIVI=(\{.*?\});", tete, re.S)
+    if not m:
+        return tete
+    suivi = json.loads(m.group(1))
+    for pid, points in suivi.items():
+        lignes = prix.get(pid) or []
+        if not lignes:
+            continue
+        v = round(sum(l[1] for l in lignes) / len(lignes), 2)
+        if v != points[-1][1] or JOUR[:7] != points[-1][0][:7]:
+            points[:] = [p for p in points if p[0] != JOUR] + [[JOUR, v]]
+    return tete[:m.start()] + "const SUIVI=" + json.dumps(suivi, separators=(",", ":")) + ";" + tete[m.end():]
+
+
 def main():
     src = F.read_text("utf-8")
     tete, corps = src.split("const PRIX=", 1)
@@ -113,6 +129,7 @@ def main():
                 ko += 1
                 print(f"GARDE   {pid} / {nom}: {type(e).__name__} {e}")
             time.sleep(1.5)
+    tete = suivre(tete, prix)
     t = ",\n".join(json.dumps(k) + ":[\n" + ",\n".join(json.dumps(l, ensure_ascii=False, separators=(",", ":")) for l in v) + "]" for k, v in prix.items())
     F.write_text(tete + "const PRIX={\n" + t + "\n};\n", "utf-8")
     print(f"{ok} prix verifies, {ko} gardes tels quels")
